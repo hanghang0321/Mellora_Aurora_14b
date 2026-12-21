@@ -4,13 +4,14 @@
 
 ## 下载与离线准备
 
-Hugging Face 权重仓库入口随首次发布提供。从发布页获取完整目录，复现实验时固定模型仓库的完整 commit SHA。保留索引列出的全部权重分片以及配置、分词器和 `SHA256SUMS`。建议将权重放在 Git 仓库之外，并在迁移到离线机器后再运行一次完整性校验。[Hugging Face 下载文档](https://huggingface.co/docs/huggingface_hub/en/guides/download)
+下载时固定本次验收的 Hugging Face 提交 `24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e`。[Hugging Face 快照](https://huggingface.co/hangnnn/Mellora_Aurora_14b/tree/24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e)保留索引列出的全部权重分片以及配置、分词器和 `SHA256SUMS`。建议将权重放在 Git 仓库之外，并在迁移到离线机器后再运行一次完整性校验。[Hugging Face 下载文档](https://huggingface.co/docs/huggingface_hub/en/guides/download)
 
-在仍可联网的环境中安装依赖。在仓库根目录运行校验与离线聊天命令。下面以仓库根目录下的 `Mellora_Aurora_14b` 模型目录为例，也可以传入独立模型目录的绝对路径。
+在仓库根目录安装依赖并下载权重，逐文件校验后启动离线聊天。也可以将下载目录和脚本参数一起换成独立模型目录的绝对路径。
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/verify.py ./Mellora_Aurora_14b
+hf download hangnnn/Mellora_Aurora_14b --revision 24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e --local-dir ./Mellora_Aurora_14b --exclude .gitattributes
+python scripts/verify.py ./Mellora_Aurora_14b --allow-hf-cache
 python examples/chat.py ./Mellora_Aurora_14b --offline
 ```
 

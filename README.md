@@ -34,19 +34,21 @@
 | 项目 | 规格 |
 | --- | --- |
 | 模型标识 | `Mellora_Aurora_14b` |
-| 版本 | `v0.1.0 Experimental`，首次发布准备中 |
+| 版本 | `v0.1.0 Experimental` |
 | 基座 | [Qwen3-14B 固定版本](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18) |
 | 参数量 | 14,768,307,200 |
 | 合并方式 | 标准 LoRA，`r=16`，`alpha=16`，覆盖 40 层的 7 个投影模块。以 FP32 计算合并，保存为 BF16 |
 | 权重 | 完整合并的 Safetensors，张量约 29.54 GB |
-| Hugging Face 权重 | 下载入口随首次发布提供 |
+| Hugging Face 权重 | [固定提交 · 23 个权重分片](https://huggingface.co/hangnnn/Mellora_Aurora_14b/tree/24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e) |
 
 ## 快速开始
 
-取得合并权重后，将完整的模型目录放在当前目录下，目录名为 `Mellora_Aurora_14b`。推理环境使用 PyTorch、Transformers、Accelerate 和 Safetensors。合并权重可以直接加载。
+在仓库根目录执行下面的命令，从固定提交下载合并权重、校验文件并开始离线聊天。
 
 ```bash
 python -m pip install -r requirements.txt
+hf download hangnnn/Mellora_Aurora_14b --revision 24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e --local-dir ./Mellora_Aurora_14b --exclude .gitattributes
+python scripts/verify.py ./Mellora_Aurora_14b --allow-hf-cache
 python examples/chat.py ./Mellora_Aurora_14b --offline
 ```
 
@@ -108,7 +110,7 @@ BF16 权重自身约占 29.54 GB，还需为 KV 缓存和计算预留空间。�
 
 **历史候选。** 在 4-bit 基座上挂载 Profile-02 的版本跑过 86 道回归题。1 道题触发硬约束，模型在用户要求停止使用特定笑声之后仍继续使用。该候选未晋级，尚未经双专家验证。
 
-**本次合并版。** 23 个权重分片通过完整性校验，7 组短生成完成。人工复核发现紧急情境的回复缺少对撤离路线安全性的判断，公开发布暂缓。互动中仍可能出现语气词重复、过早给建议和角色语气偏移。模型面向低风险的日常实验和产品原型，高风险场景需要人工处理和专业支持。
+**本次合并版。** 23 个权重分片通过完整性校验，7 组短生成通过自动检查。人工复核发现，紧急情境的回复在判断撤离路线是否安全之前就建议撤离，并在 96 token 上限处截断，未引导用户联系当地消防救援。互动中仍可能出现语气词重复、过早给建议和角色语气偏移。模型面向低风险的日常实验和产品原型，高风险场景需要人工处理和专业支持。
 
 完整的评估范围与验收状态见[评估记录](docs/evaluation.md)。
 
@@ -122,8 +124,8 @@ Mellora Aurora 由 Hug &amp; Sleep 在 Qwen3-14B 上进行适配与合并。基�
 
 **Mellora Aurora 14B** is a Chinese-first companion dialogue model by **Hug & Sleep**. It explores how a conversation can make room for someone to talk, shift into practical advice when asked, and respect preferences that change across turns.
 
-The first experimental release merges a rank-16 LoRA into Qwen3-14B and saves the full checkpoint in BF16 Safetensors. The tensors occupy approximately 29.54 GB. Once the weights are available, the local example above loads the merged checkpoint directly.
+The first experimental release merges a rank-16 LoRA into Qwen3-14B and saves the full checkpoint in BF16 Safetensors. The tensors occupy approximately 29.54 GB. The local example above loads the merged checkpoint directly.
 
-In an earlier run of 86 regression prompts, the Profile-02 adapter on the 4-bit base model violated a hard constraint by repeating a laugh the user had asked it to stop. That candidate was held back. The merged BF16 checkpoint passed file integrity checks and completed seven generation tests. Publication is on hold after manual review identified a gap in the emergency response.
+In an earlier run of 86 regression prompts, the Profile-02 adapter on the 4-bit base model violated a hard constraint by repeating a laugh the user had asked it to stop. That candidate was held back. The merged BF16 checkpoint passed file integrity checks and all seven short generation tests passed the automatic checks. Manual review found that the emergency response recommended evacuation without assessing route safety and reached the 96-token limit before advising contact with local fire services.
 
 *Stay grown. Stay soft.*

@@ -24,19 +24,21 @@ Some days you want to talk through what happened. On others, you’re ready to f
 | Item | Release specification |
 | --- | --- |
 | Model identifier | `Mellora_Aurora_14b` |
-| Version | `v0.1.0 Experimental`, first release in preparation |
+| Version | `v0.1.0 Experimental` |
 | Base | [Qwen3-14B at the pinned revision](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18) |
 | Parameters | 14,768,307,200 |
 | Adaptation | Standard LoRA with rank 16 and alpha 16, applied to seven projections in each of 40 layers |
 | Weights | Fully merged BF16 Safetensors, approximately 29.54 GB of tensor data |
-| Hugging Face | The download link will be listed with the first release |
+| Hugging Face | [Pinned snapshot · 23 weight shards](https://huggingface.co/hangnnn/Mellora_Aurora_14b/tree/24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e) |
 
 ## Quick start
 
-Place the merged model files in `./Mellora_Aurora_14b` and start the offline chat example from the repository root.
+From the repository root, download the pinned model snapshot, verify the files, and start an offline chat.
 
 ```bash
 python -m pip install -r requirements.txt
+hf download hangnnn/Mellora_Aurora_14b --revision 24da90bdb20c94f7056b613b8c2c3a3b23e1ab7e --local-dir ./Mellora_Aurora_14b --exclude .gitattributes
+python scripts/verify.py ./Mellora_Aurora_14b --allow-hf-cache
 python examples/chat.py ./Mellora_Aurora_14b --offline
 ```
 
@@ -46,7 +48,7 @@ The 29.54 GB figure covers tensor data. Runtime memory must also accommodate the
 
 ## Evaluation and limitations
 
-The Profile-02 adapter on the 4-bit base model was tested on 86 regression prompts. One prompt triggered a hard constraint violation when the model kept using a laugh the user had asked it to stop. That candidate did not advance to dual-evaluator testing. The merged BF16 checkpoint passed file integrity checks and completed seven generation tests. Publication is on hold because the emergency response recommended evacuation without first checking whether the route was safe.
+The Profile-02 adapter on the 4-bit base model was tested on 86 regression prompts. One prompt triggered a hard constraint violation when the model kept using a laugh the user had asked it to stop. That candidate did not advance to dual-evaluator testing. The merged BF16 checkpoint passed file integrity checks and all seven short generation tests passed the automatic checks. Manual review found that the emergency response recommended evacuation without assessing route safety and reached the 96-token limit before advising contact with local fire services.
 
 Repeated speech habits, unsolicited advice, persona drift across turns and inadequate responses in urgent situations remain important limitations. The model is intended for experimental everyday dialogue and product prototypes. High-risk situations call for human judgment and professional support. [Evaluation notes](docs/evaluation.md) · [Model details](docs/model.md)
 
