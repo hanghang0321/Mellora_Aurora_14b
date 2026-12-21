@@ -1,0 +1,27 @@
+# Local downloads and model artifacts
+/Mellora_Aurora_14b/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.arrow
+*.ipynb
+/dataset/
+/datasets/
+/checkpoints/
+/outputs/
+/logs/
+
+# Local credentials and environments
+.env
+.env.*
+.netrc
+*.pem
+*.key
+.venv/
+.cache/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,15 @@
+Mellora Aurora 14B
+Hug & Sleep
+
+This project includes documentation and examples for a derived model based on
+Qwen/Qwen3-14B by the Qwen team, distributed under the Apache License 2.0.
+
+Upstream revision: 40c069824f4251a91eefaf281ebe4c544efd3e18
+Upstream source: https://huggingface.co/Qwen/Qwen3-14B
+
+Hug & Sleep adapted the upstream weights for Chinese companion dialogue. A
+standard LoRA adapter was merged into the base model in FP32 and the merged
+checkpoint was saved in BF16. The resulting model is an independent derivative.
+
+The Mellora Aurora release weights, documentation, and examples are licensed
+under the Apache License, Version 2.0. See LICENSE.
