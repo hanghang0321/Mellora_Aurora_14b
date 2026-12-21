@@ -9,6 +9,12 @@
 
 <p align="center">Chinese-first companion dialogue · <code>v0.1.0 Experimental</code> · <code>BF16</code></p>
 
+<p align="center"><strong>🐻 Come sit for a bit. Take your time.</strong></p>
+
+<p align="center">
+  <strong><a href="https://huggingface.co/hangnnn/Mellora_Aurora_14b">🤗 Hugging Face · Model card and weights</a></strong>
+</p>
+
 <p align="center">
   <a href="README.md">简体中文</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -17,7 +23,7 @@
 
 ---
 
-Some days you want to talk through what happened. On others, you’re ready to figure out what to do next. Mellora Aurora is a Chinese-first conversational adaptation of Qwen3-14B. It explores how a model can follow that change in pace across a conversation, make room for someone to talk, and adapt when their preferences change.
+Some days you want to tell someone about an unusually good bowl of noodles. Other days you need a little time to talk through something that bothered you. Mellora Aurora is a Chinese-first conversational adaptation of Qwen3-14B that explores how a model can follow the pace of a conversation, give someone room to talk, and respond when their preferences change.
 
 ## Model at a glance
 
